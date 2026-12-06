@@ -29,7 +29,12 @@ cd src && ../.venv/bin/pytest paperless/tests -q --no-cov -p no:sugar -o addopts
 
 - `-o addopts=""` schaltet Coverage-/Junit-Reports aus `pyproject.toml` ab (schneller, keine Dateien).
 - Nicht `uv run` verwenden, solange torch fehlt: `uv run` versucht erneut zu synchronisieren und scheitert am pytorch-Download. Stattdessen `../.venv/bin/pytest`.
-- Als root schlägt `paperless/tests/test_checks.py::TestChecks::test_paths_check_no_access` fehl (root ignoriert `chmod 000`) – Umgebungsartefakt, kein Code-Fehler.
+- Gesamtlauf `../.venv/bin/pytest documents/tests paperless_mail/tests paperless_ai/tests paperless/tests -n 4 --no-cov -o addopts=""`
+  dauert ca. 4–5 min. Bekannte Fehlschläge im Cloud-Container (Umgebung, kein Code-Fehler):
+  - Als root: Tests, die mit `chmod 000` „nicht lesbar/schreibbar“ simulieren (`test_checks`, `test_sanity_check`, `test_management_importer`/`_exporter`, `test_file_handling::..._missing_permissions`).
+  - Ohne torch: `paperless_ai/tests/test_embedding.py` (HuggingFace-Tests).
+  - Ohne DNS/Internet: `test_workflows.py::TestWebhookSend::test_send_webhook_data_or_json`.
+  - Ungeklärt (vermutlich qpdf-Version 11.9): `test_parsers.py::TestMakeThumbnailFromPdf::test_qpdf_repair_produces_real_thumbnail`.
 - Volle Suite wie CI: `cd src && uv run pytest` (Marker `live`, `gotenberg`, `tika`, `greenmail` brauchen externe Dienste).
 - Frontend (nicht im Container verifiziert): `cd src-ui && pnpm install && pnpm test && pnpm lint`.
 - Formatierung/Lint: `uv run prek run --files <geänderte Dateien>` (ruff, prettier u. a.).
