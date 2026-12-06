@@ -115,3 +115,37 @@ celerybeat-schedule*
 
 # Git worktree local folder
 .worktrees
+
+# --- Datenschutz / Secrets (Apotheken-Fork) ---
+# Lokale Umgebungs- und Konfigurationsdateien mit Secrets
+.env.*
+!.env.example
+*.env.local
+docker-compose.override.yml
+/docker/compose/docker-compose.env.local
+# Schluessel und Zertifikate
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.gpg
+*.asc
+id_rsa*
+id_ed25519*
+.gnupg/
+# Datenbank-Dumps und lokale Datenbanken
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+db.sqlite3*
+# Paperless-Daten, Uploads, Exporte, Logs (koennen Gesundheitsdaten enthalten)
+/scratch/
+/trash/
+/originals/
+/sent_emails/
+# Claude Code: lokale Einstellungen
+.claude/settings.local.json

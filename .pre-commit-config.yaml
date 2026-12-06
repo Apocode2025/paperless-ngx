@@ -33,6 +33,8 @@ repos:
     hooks:
       - id: codespell
         additional_dependencies: [tomli]
+        # CLAUDE.md is German; codespell would "correct" German words
+        exclude: ^CLAUDE\.md$
         exclude_types:
           - pofile
           - json
